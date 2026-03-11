@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-panel">
+    <div class="panel-header">
+        <div>
+            <p class="eyebrow">Update Entry</p>
+            <h2>Edit Application</h2>
+            <p class="panel-subtitle">
+                Update the current status or revise your application details.
+            </p>
+        </div>
+    </div>
+
+    <form method="POST" class="app-form">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="company">Company</label>
+                <input
+                    id="company"
+                    name="company"
+                    type="text"
+                    value="{{ app.company }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="position">Position</label>
+                <input
+                    id="position"
+                    name="position"
+                    type="text"
+                    value="{{ app.position }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option {% if app.status == "Applied" %}selected{% endif %}>Applied</option>
+                    <option {% if app.status == "Interview" %}selected{% endif %}>Interview</option>
+                    <option {% if app.status == "Offer" %}selected{% endif %}>Offer</option>
+                    <option {% if app.status == "Rejected" %}selected{% endif %}>Rejected</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Date Applied</label>
+                <input
+                    id="date"
+                    name="date"
+                    type="date"
+                    value="{{ app.date_applied }}"
+                >
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes">{{ app.notes }}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Update Application</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

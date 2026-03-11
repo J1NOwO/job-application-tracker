@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-card">
+    <p class="eyebrow">Portfolio Project</p>
+    <h2>Your application dashboard</h2>
+    <p class="hero-text">
+        Track your job search in one place. Monitor application progress,
+        keep notes, and stay organized throughout recruiting season.
+    </p>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Total</span>
+        <div class="stat-value">{{ counts.total }}</div>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-label">Applied</span>
+        <div class="stat-value">{{ counts.Applied }}</div>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-label">Interview</span>
+        <div class="stat-value">{{ counts.Interview }}</div>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-label">Offer</span>
+        <div class="stat-value">{{ counts.Offer }}</div>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-label">Rejected</span>
+        <div class="stat-value">{{ counts.Rejected }}</div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <div>
+            <h3>Applications</h3>
+            <p class="hero-text">Filter and manage your current job applications.</p>
+        </div>
+
+        <div class="filter-group">
+            <a href="{{ url_for('index') }}"
+               class="filter-pill {% if not selected_status %}active{% endif %}">
+               All
+            </a>
+            <a href="{{ url_for('index', status='Applied') }}"
+               class="filter-pill {% if selected_status == 'Applied' %}active{% endif %}">
+               Applied
+            </a>
+            <a href="{{ url_for('index', status='Interview') }}"
+               class="filter-pill {% if selected_status == 'Interview' %}active{% endif %}">
+               Interview
+            </a>
+            <a href="{{ url_for('index', status='Offer') }}"
+               class="filter-pill {% if selected_status == 'Offer' %}active{% endif %}">
+               Offer
+            </a>
+            <a href="{{ url_for('index', status='Rejected') }}"
+               class="filter-pill {% if selected_status == 'Rejected' %}active{% endif %}">
+               Rejected
+            </a>
+        </div>
+    </div>
+
+    {% if apps %}
+    <table class="app-table">
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Position</th>
+                <th>Status</th>
+                <th>Date Applied</th>
+                <th>Notes</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in apps %}
+            <tr>
+                <td><strong>{{ app.company }}</strong></td>
+                <td>{{ app.position }}</td>
+                <td>
+                    <span class="status-badge status-{{ app.status|lower }}">
+                        {{ app.status }}
+                    </span>
+                </td>
+                <td>{{ app.date_applied if app.date_applied else "-" }}</td>
+                <td>{{ app.notes if app.notes else "-" }}</td>
+                <td>
+                    <a href="{{ url_for('edit', id=app.id) }}" class="btn btn-secondary btn-small">Edit</a>
+                    <a href="{{ url_for('delete', id=app.id) }}" class="btn btn-danger btn-small"
+                       onclick="return confirm('Delete this application?');">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <h4>No applications yet</h4>
+        <p>Add your first application to start building your dashboard.</p>
+        <a href="{{ url_for('add') }}" class="btn btn-primary">Add First Application</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,308 @@
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(180deg,#0f172a,#020617);
+    color:#e5e7eb;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* 전체 레이아웃 */
+
+.page-shell{
+    max-width:1200px;
+    margin:auto;
+    padding:30px 20px 60px;
+}
+
+/* 상단 네비게이션 */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    padding:20px 25px;
+    background:#020617;
+    border-radius:14px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.brand-badge{
+    width:50px;
+    height:50px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.brand h1{
+    margin:0;
+    font-size:26px;
+}
+
+.brand p{
+    margin:3px 0 0;
+    font-size:13px;
+    color:#94a3b8;
+}
+
+.nav-links{
+    display:flex;
+    gap:10px;
+}
+
+.nav-link{
+    padding:10px 16px;
+    border-radius:10px;
+    background:#1e293b;
+    color:#e2e8f0;
+}
+
+.nav-link-primary{
+    background:#2563eb;
+}
+
+/* 카드 스타일 */
+
+.hero-card{
+    padding:30px;
+    border-radius:16px;
+    background:#020617;
+}
+
+.hero-card h2{
+    margin:0;
+    font-size:28px;
+}
+
+.hero-text{
+    color:#94a3b8;
+    margin-top:10px;
+}
+
+/* 대시보드 카드 */
+
+.stats-grid{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+}
+
+.stat-card{
+    padding:20px;
+    border-radius:14px;
+    background:#020617;
+}
+
+.stat-label{
+    color:#94a3b8;
+    font-size:13px;
+}
+
+.stat-value{
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* 패널 */
+
+.panel{
+    margin-top:20px;
+    padding:25px;
+    border-radius:16px;
+    background:#020617;
+}
+
+.panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.panel-header h3{
+    margin:0;
+}
+
+/* 필터 버튼 */
+
+.filter-group{
+    display:flex;
+    gap:10px;
+}
+
+.filter-pill{
+    padding:8px 12px;
+    border-radius:20px;
+    background:#1e293b;
+    font-size:13px;
+}
+
+.filter-pill.active{
+    background:#2563eb;
+}
+
+/* 테이블 */
+
+.app-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.app-table th{
+    text-align:left;
+    padding:14px;
+    color:#94a3b8;
+}
+
+.app-table td{
+    padding:14px;
+    border-top:1px solid #1e293b;
+}
+
+/* 상태 배지 */
+
+.status-badge{
+    padding:6px 10px;
+    border-radius:12px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.status-applied{
+    background:#1e3a8a;
+}
+
+.status-interview{
+    background:#78350f;
+}
+
+.status-offer{
+    background:#065f46;
+}
+
+.status-rejected{
+    background:#7f1d1d;
+}
+
+/* 버튼 */
+
+.btn{
+    padding:10px 14px;
+    border-radius:10px;
+    border:none;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.btn-primary{
+    background:#2563eb;
+    color:white;
+}
+
+.btn-secondary{
+    background:#1e293b;
+    color:white;
+}
+
+.btn-danger{
+    background:#7f1d1d;
+    color:white;
+}
+
+.btn-small{
+    padding:6px 10px;
+}
+
+/* 폼 */
+
+.form-panel{
+    padding:30px;
+    border-radius:16px;
+    background:#020617;
+}
+
+.app-form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    font-size:13px;
+    margin-bottom:6px;
+    color:#94a3b8;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    background:#1e293b;
+    color:white;
+}
+
+.form-group textarea{
+    min-height:120px;
+}
+
+.form-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+}
+
+/* 빈 상태 */
+
+.empty-state{
+    text-align:center;
+    padding:40px;
+}
+
+.empty-state h4{
+    margin:0 0 10px;
+}
+
+/* 반응형 */
+
+@media(max-width:900px){
+
+.stats-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+}
