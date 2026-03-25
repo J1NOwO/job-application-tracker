@@ -1,45 +1,44 @@
 # Job Application Tracker
 
-취업 준비 중 지원 현황을 한눈에 관리하기 위해 직접 만든 데스크탑 애플리케이션입니다.
-스프레드시트 대신 직접 만든 도구를 쓰고 싶어서 시작한 프로젝트로,
-Flask 백엔드와 PyWebView를 결합해 별도 설치 없이 `.exe` 하나로 실행되도록 구성했습니다.
+A desktop application built to manage job applications during the job search process.
+Instead of juggling spreadsheets, I wanted a tool I built myself — combining a Flask backend with PyWebView so the whole thing runs as a single `.exe` with no installation required.
 
 ---
 
-## 주요 기능
+## Features
 
-- 지원 내역 추가 / 수정 / 삭제
-- 상태별 필터링 (Applied / Interview / Offer / Rejected)
-- 상태별 통계 카드 (대시보드 상단)
-- 메모 입력 (레퍼럴, 면접 내용, 마감일 등)
-- SQLite 로컬 저장 — 인터넷 연결 불필요
-- `.exe` 단일 파일 실행 (Python 미설치 환경에서도 동작)
+- Add, edit, and delete job applications
+- Filter applications by status (Applied / Interview / Offer / Rejected)
+- Status summary cards on the dashboard
+- Notes field for referrals, interview details, deadlines, etc.
+- Local SQLite storage — no internet connection required
+- Runs as a single `.exe` file (no Python installation needed)
 
 ---
 
-## 기술 스택
+## Tech Stack
 
-| 역할 | 기술 |
+| Role | Technology |
 |---|---|
-| 백엔드 | Python, Flask |
-| 데이터베이스 | SQLite |
-| 데스크탑 래핑 | PyWebView |
-| 프론트엔드 | HTML, CSS (Jinja2 템플릿) |
-| 패키징 | PyInstaller |
+| Backend | Python, Flask |
+| Database | SQLite |
+| Desktop wrapper | PyWebView |
+| Frontend | HTML, CSS (Jinja2 templates) |
+| Packaging | PyInstaller |
 
 ---
 
-## 프로젝트 구조
+## Project Structure
 
 ```
 job-application-tracker/
-├── app.py              # Flask 라우터 및 DB 로직
-├── desktop.py          # PyWebView 진입점
+├── app.py              # Flask routes and database logic
+├── desktop.py          # PyWebView entry point
 ├── static/
 │   └── style.css
 ├── templates/
 │   ├── base.html
-│   ├── index.html      # 대시보드
+│   ├── index.html      # Dashboard
 │   ├── add.html
 │   └── edit.html
 ├── database/
@@ -50,35 +49,35 @@ job-application-tracker/
 
 ---
 
-## 실행 방법
+## Getting Started
 
-### 실행 파일 (.exe) 사용
-`dist/JobApplicationTracker.exe`를 실행하면 됩니다. Python 설치 불필요.
+### Run the executable
+Just run `dist/JobApplicationTracker.exe` — no Python required.
 
-> 최초 실행 시 같은 폴더에 `applications.db`가 자동 생성됩니다.
+> On first launch, `applications.db` is automatically created in the same directory.
 
-### 소스에서 직접 실행
+### Run from source
 ```bash
 pip install flask pywebview pyinstaller
 python app.py
 ```
 
-### .exe 재빌드
+### Rebuild the .exe
 ```bash
 pyinstaller JobApplicationTracker.spec --noconfirm
 ```
 
 ---
 
-## 설계 결정 및 배운 점
+## Design Decisions & Takeaways
 
-- **Flask + PyWebView 조합** — Electron처럼 무거운 런타임 없이 Python만으로 데스크탑 앱을 만들 수 있다는 걸 확인했습니다.
-- **PyInstaller 패키징** — `sys._MEIPASS`를 통해 번들 내부 리소스(templates, static)를 런타임에 정확히 참조하는 경로 처리가 핵심이었습니다.
-- **단일 파일 `.exe`** — 외부 의존성 없이 배포 가능한 형태로 만드는 경험을 했습니다.
+- **Flask + PyWebView** — Wanted to build a desktop app without the overhead of Electron. Python alone was enough.
+- **PyInstaller packaging** — The key challenge was correctly referencing bundled resources (templates, static files) at runtime using `sys._MEIPASS`.
+- **Single-file `.exe`** — Gained hands-on experience packaging a Python app into a self-contained distributable with no external dependencies.
 
 ---
 
-## 개발 환경
+## Environment
 
 - Python 3.13
 - Windows 11
