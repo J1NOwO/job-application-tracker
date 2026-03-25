@@ -93,11 +93,13 @@
                 <td>{{ app.date_applied if app.date_applied else "-" }}</td>
                 <td>{{ app.notes if app.notes else "-" }}</td>
                 <td>
-                    <a href="{{ url_for('edit', id=app.id) }}" class="btn btn-secondary btn-small">Edit</a>
-                    <a href="{{ url_for('delete', id=app.id) }}" class="btn btn-danger btn-small"
-                       onclick="return confirm('Delete this application?');">
-                       Delete
-                    </a>
+                    <div class="action-group">
+                        <a href="{{ url_for('edit', id=app.id) }}" class="btn btn-secondary btn-small">Edit</a>
+                        <a href="{{ url_for('delete', id=app.id) }}" class="btn btn-danger btn-small"
+                           onclick="return confirm('Delete this application?');">
+                           Delete
+                        </a>
+                    </div>
                 </td>
             </tr>
             {% endfor %}
